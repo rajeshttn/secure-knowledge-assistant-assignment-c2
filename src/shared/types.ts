@@ -14,11 +14,7 @@ export interface AuthContext {
 export type Channel = 'rest' | 'mcp';
 
 export type AuditTool =
-  | 'ask'
-  | 'search_knowledge'
-  | 'get_document_section'
-  | 'list_sources'
-  | 'auth';
+  'ask' | 'search_knowledge' | 'get_document_section' | 'list_sources' | 'auth';
 
 export type AuditOutcome = 'ok' | 'no_results' | 'refused' | 'unauthorized' | 'error';
 
