@@ -29,7 +29,12 @@ describe('parseEnv', () => {
 
   it('rejects claude as an embedding provider with a clear error', () => {
     expect(() =>
-      parseEnv({ ...base, LLM_PROVIDER: 'claude', ANTHROPIC_API_KEY: 'x', EMBEDDING_PROVIDER: 'claude' }),
+      parseEnv({
+        ...base,
+        LLM_PROVIDER: 'claude',
+        ANTHROPIC_API_KEY: 'x',
+        EMBEDDING_PROVIDER: 'claude',
+      }),
     ).toThrow(/EMBEDDING_PROVIDER/);
   });
 
