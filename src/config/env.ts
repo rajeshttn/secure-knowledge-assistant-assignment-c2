@@ -39,6 +39,8 @@ const rawSchema = z.object({
   ANTHROPIC_API_KEY: optionalString,
 
   RERANKER_MODEL: z.string().min(1).default('Xenova/ms-marco-MiniLM-L-6-v2'),
+  // Where the downloaded reranker model is stored (Docker prefetches it into this folder).
+  MODELS_CACHE_DIR: z.string().min(1).default('.cache/models'),
   SEARCH_CANDIDATES: z.coerce.number().int().min(1).max(100).default(20),
   RERANK_TOP_K: z.coerce.number().int().min(1).max(20).default(5),
   MIN_RELEVANCE: z.coerce.number().min(0).max(1).default(0.3),
@@ -70,6 +72,7 @@ export interface Env {
   OPENAI_API_KEY?: string;
   ANTHROPIC_API_KEY?: string;
   RERANKER_MODEL: string;
+  MODELS_CACHE_DIR: string;
   SEARCH_CANDIDATES: number;
   RERANK_TOP_K: number;
   MIN_RELEVANCE: number;
