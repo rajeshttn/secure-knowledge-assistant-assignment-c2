@@ -22,6 +22,7 @@
     "seed-keys": "tsx scripts/seed-keys.ts",
     "ingest": "tsx scripts/ingest.ts",
     "draw-graph": "tsx scripts/draw-graph.ts",
+    "ask": "tsx scripts/ask.ts",
     "mcp:stdio": "tsx src/mcp/stdio.ts",
     "mcp:inspect": "npx @modelcontextprotocol/inspector tsx src/mcp/stdio.ts",
     "audit:tail": "tsx scripts/audit-tail.ts",
