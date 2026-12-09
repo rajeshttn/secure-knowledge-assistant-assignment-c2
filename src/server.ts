@@ -1,3 +1,4 @@
+import { getAgent } from './agent/agent.js';
 import { createApp } from './api/app.js';
 import { createAuditLogger } from './audit/auditLogger.js';
 import { createAuditedKnowledgeService } from './audit/withAudit.js';
@@ -6,7 +7,7 @@ import { closePool, getPool } from './db/pool.js';
 import { getKnowledgeService } from './services/knowledgeService.js';
 import { logger } from './shared/logger.js';
 
-/** HTTP entrypoint: serves /health and the MCP endpoint (/ask is added in a later phase). */
+/** HTTP entrypoint: serves /health, POST /ask and the MCP endpoint (/mcp). */
 async function main(): Promise<void> {
   const env = getEnv();
   const pool = getPool();
@@ -15,6 +16,7 @@ async function main(): Promise<void> {
 
   const app = createApp(pool, {
     audit,
+    agent: await getAgent(),
     mcpService: createAuditedKnowledgeService(knowledge, audit, 'mcp'),
   });
 
