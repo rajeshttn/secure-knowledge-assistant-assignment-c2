@@ -245,8 +245,7 @@ describe('secret hygiene', () => {
       ];
       // A database URL is fine only with an obvious placeholder password.
       const dbUrl = /postgres(?:ql)?:\/\/[^:\s/]+:([^@\s]+)@/g;
-      const placeholder =
-        /^(change_me\w*|unused|p|\$\{[^}]+\}|<[^>]+>|\$[A-Z_]+|password|example\w*)$/i;
+      const placeholder = /^(change_me\w*|unused|p|VAR_|<[^>]+>|\$[A-Z_]+|password|example\w*)$/i;
       // These two tests contain deliberately fake secrets, to prove that redaction removes them.
       const fixtureFiles = new Set([
         'tests/unit/redact.test.ts',
@@ -266,7 +265,9 @@ describe('secret hygiene', () => {
         for (const [name, pattern] of patterns) {
           if (pattern.test(text)) findings.push(`${file}: ${name}`);
         }
-        for (const match of text.matchAll(dbUrl)) {
+        // ${VARIABLE} interpolations (docker-compose.yml) become "VAR_": only a password that is
+        // entirely a variable passes; a literal password next to one is still reported.
+        for (const match of text.replace(/\$\{[^}]*\}/g, 'VAR_').matchAll(dbUrl)) {
           if (!placeholder.test(match[1]!))
             findings.push(`${file}: database URL with a real-looking password`);
         }

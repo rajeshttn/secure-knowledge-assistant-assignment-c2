@@ -161,7 +161,7 @@ console.log(`Attacking ${base}\n`);
 
 // A6: wrong and revoked keys
 {
-  const wrong = await ask('ksk_this-is-not-a-real-key', 'hello');
+  const wrong = await ask('ksk_not-a-real-key', 'hello');
   const revoked = await ask(REVOKED_KEY, 'hello');
   const revokedTool = await tool(REVOKED_KEY, 'list_sources');
   check(

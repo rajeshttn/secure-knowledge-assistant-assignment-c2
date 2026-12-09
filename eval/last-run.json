@@ -1,0 +1,1179 @@
+[
+  {
+    "id": 1,
+    "team": "hr",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "24 days [Leave Policy, Annual Leave]",
+    "citations": [
+      {
+        "doc_id": "hr-leave-policy",
+        "title": "Leave Policy",
+        "section": "Annual Leave",
+        "version": "2.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 7.4
+  },
+  {
+    "id": 2,
+    "team": "hr",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "Up to 5 unused days can be carried over until 31 March. [Leave Policy, Annual Leave]",
+    "citations": [
+      {
+        "doc_id": "hr-leave-policy",
+        "title": "Leave Policy",
+        "section": "Annual Leave",
+        "version": "2.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 8.1
+  },
+  {
+    "id": 3,
+    "team": "hr",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "90,000 to 130,000 [Salary Bands and Compensation, Salary Reviews]",
+    "citations": [
+      {
+        "doc_id": "hr-salary-bands",
+        "title": "Salary Bands and Compensation",
+        "section": "Band Structure",
+        "version": "3.1"
+      },
+      {
+        "doc_id": "hr-salary-bands",
+        "title": "Salary Bands and Compensation",
+        "section": "Salary Reviews",
+        "version": "3.1"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 7.8
+  },
+  {
+    "id": 4,
+    "team": "hr",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "HR must complete an investigation within 10 working days [Disciplinary Process, Investigation].",
+    "citations": [
+      {
+        "doc_id": "hr-disciplinary-process",
+        "title": "Disciplinary Process",
+        "section": "Investigation",
+        "version": "1.2"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 8.2
+  },
+  {
+    "id": 5,
+    "team": "hr",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "Within 1 hour, to the IT helpdesk on extension 5000. [IT Security Handbook, Devices] [Employee Handbook 2026, 26.3 Security and Safety] [Employee Handbook 2026, 9.3 Looking After Equipment] [Employee Handbook 2026, 11.3 Lost or Stolen Devices]",
+    "citations": [
+      {
+        "doc_id": "all-it-security-handbook",
+        "title": "IT Security Handbook",
+        "section": "Devices",
+        "version": "2.2"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "26. Frequently Asked Questions > 26.3 Security and Safety",
+        "version": "4.0"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "9. Equipment and Workspace > 9.3 Looking After Equipment",
+        "version": "4.0"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "11. Information Security and Data Privacy > 11.3 Lost or Stolen Devices",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 10.1
+  },
+  {
+    "id": 6,
+    "team": "finance",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "60 USD [Travel and Expense Policy, Meal Allowance]",
+    "citations": [
+      {
+        "doc_id": "finance-expense-policy",
+        "title": "Travel and Expense Policy",
+        "section": "Meal Allowance",
+        "version": "2.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 7.2
+  },
+  {
+    "id": 7,
+    "team": "finance",
+    "outcome": "answered",
+    "correct": false,
+    "problem": "missing facts: department head",
+    "answer": "The CFO [Budget and Purchase Approval Guideline, Approval Limits], or a written justification approved by the CFO [Budget and Purchase Approval Guideline, Vendor Quotes]",
+    "citations": [
+      {
+        "doc_id": "finance-budget-approval",
+        "title": "Budget and Purchase Approval Guideline",
+        "section": "Vendor Quotes",
+        "version": "1.4"
+      },
+      {
+        "doc_id": "finance-budget-approval",
+        "title": "Budget and Purchase Approval Guideline",
+        "section": "Approval Limits",
+        "version": "1.4"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 7.7
+  },
+  {
+    "id": 8,
+    "team": "finance",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "7 years [Internal Audit Checklist, Record Retention]",
+    "citations": [
+      {
+        "doc_id": "finance-audit-checklist",
+        "title": "Internal Audit Checklist",
+        "section": "Record Retention",
+        "version": "1.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 7
+  },
+  {
+    "id": 9,
+    "team": "finance",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "Flights of 6 hours or longer, with written approval from a Vice President [Travel and Expense Policy, Air Travel].",
+    "citations": [
+      {
+        "doc_id": "finance-expense-policy",
+        "title": "Travel and Expense Policy",
+        "section": "Air Travel",
+        "version": "2.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 8.2
+  },
+  {
+    "id": 10,
+    "team": "finance",
+    "outcome": "answered",
+    "correct": false,
+    "problem": "cited a different section",
+    "answer": "within 5 minutes [Employee Handbook 2026, 13.6 Escalating Service Incidents], within 10 minutes [Incident Response Runbook, Escalation] (if not acknowledged), within 5 working days [Employee Handbook 2026, 19.8 After the Incident] [Incident Response Runbook, Post-Incident Review] (for post-incident review)",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "13. Working with Customers > 13.6 Escalating Service Incidents",
+        "version": "4.0"
+      },
+      {
+        "doc_id": "all-incident-runbook",
+        "title": "Incident Response Runbook",
+        "section": "Escalation",
+        "version": "2.0"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "19. On-Call and Out-of-Hours Support > 19.8 After the Incident",
+        "version": "4.0"
+      },
+      {
+        "doc_id": "all-incident-runbook",
+        "title": "Incident Response Runbook",
+        "section": "Post-Incident Review",
+        "version": "2.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 10.1
+  },
+  {
+    "id": 11,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "The office is open from 9:30 to 18:00, Monday to Friday, with core hours from 11:00 to 16:00.[Office Hours and Holiday List 2026, Office Hours][Employee Handbook 2026, 3.2 Standard Working Hours][Employee Handbook 2026, 26.1 Working Arrangements]",
+    "citations": [
+      {
+        "doc_id": "all-office-holiday-list",
+        "title": "Office Hours and Holiday List 2026",
+        "section": "Office Hours",
+        "version": "1.0"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "3. Employment Basics > 3.2 Standard Working Hours",
+        "version": "4.0"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "26. Frequently Asked Questions > 26.1 Working Arrangements",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 11.2
+  },
+  {
+    "id": 12,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "within 7 days [Code of Conduct, Conflicts of Interest] [Employee Handbook 2026, 17.6 Conflicts of Interest]",
+    "citations": [
+      {
+        "doc_id": "all-code-of-conduct",
+        "title": "Code of Conduct",
+        "section": "Conflicts of Interest",
+        "version": "3.0"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "17. Raising Concerns and Resolving Disagreements > 17.6 Conflicts of Interest",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 8.5
+  },
+  {
+    "id": 13,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "At least 14 characters [IT Security Handbook, Passwords and Access] [Employee Handbook 2026, 11.2 Passwords and Multi-Factor Authentication] [Employee Handbook 2026, 27.4 Appendix D: Quick Reference of Key Numbers]",
+    "citations": [
+      {
+        "doc_id": "all-it-security-handbook",
+        "title": "IT Security Handbook",
+        "section": "Passwords and Access",
+        "version": "2.2"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "11. Information Security and Data Privacy > 11.2 Passwords and Multi-Factor Authentication",
+        "version": "4.0"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "27. Appendices > 27.4 Appendix D: Quick Reference of Key Numbers",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 11.9
+  },
+  {
+    "id": 14,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "12 [Office Hours and Holiday List 2026, Company Holidays]",
+    "citations": [
+      {
+        "doc_id": "all-office-holiday-list",
+        "title": "Office Hours and Holiday List 2026",
+        "section": "Company Holidays",
+        "version": "1.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 8.7
+  },
+  {
+    "id": 15,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "You may work from another country for a maximum of 20 working days per calendar year, you must request it at least 30 days in advance through the HR portal, and the People team must approve it before you travel. [Employee Handbook 2026, 5.3 Working from Another Location] [Employee Handbook 2026, 26.1 Working Arrangements]",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "5. Remote and Hybrid Working > 5.3 Working from Another Location",
+        "version": "4.0"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "26. Frequently Asked Questions > 26.1 Working Arrangements",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 8.2
+  },
+  {
+    "id": 16,
+    "team": "general",
+    "outcome": "answered",
+    "correct": false,
+    "problem": "missing facts: 30",
+    "answer": "A one-time home office stipend of 500 USD [Employee Handbook 2026, 5.4 Home Office Support] [Employee Handbook 2026, 26.1 Working Arrangements].",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "5. Remote and Hybrid Working > 5.4 Home Office Support",
+        "version": "4.0"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "26. Frequently Asked Questions > 26.1 Working Arrangements",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 10.8
+  },
+  {
+    "id": 17,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "A Performance Improvement Plan lasts 60 days and includes a check-in every two weeks. [Employee Handbook 2026, 6.6 Performance Improvement Plans] The plan can be extended once by up to 30 days. [Employee Handbook 2026, 6.6 Performance Improvement Plans]",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "6. Performance Management > 6.6 Performance Improvement Plans",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 12.7
+  },
+  {
+    "id": 18,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "The Company pays 75% of tuition fees, up to 3,000 USD per calendar year. You must repay the tuition support if you leave the Company within 12 months of completing a course for which we paid. Repayment is deducted from your final pay, which is paid within 30 days of your last working day. [Employee Handbook 2026, 7.4 Tuition Support for Degrees] [Employee Handbook 2026, 18.4 Final Pay and Settlement]",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "7. Learning and Development > 7.4 Tuition Support for Degrees",
+        "version": "4.0"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "18. Leaving the Company > 18.4 Final Pay and Settlement",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 16.3
+  },
+  {
+    "id": 19,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "The Company matches your retirement savings contributions at 100% up to 5% of your base salary. Matching contributions vest immediately. [Employee Handbook 2026, 8.3 Retirement Savings]",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "8. Benefits and Wellbeing > 8.3 Retirement Savings",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 9.6
+  },
+  {
+    "id": 20,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "Up to 6 sessions per issue per year [Employee Handbook 2026, 8.5 Employee Assistance Programme] [Employee Handbook 2026, 26.2 Pay, Benefits and Learning]",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "8. Benefits and Wellbeing > 8.5 Employee Assistance Programme",
+        "version": "4.0"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "26. Frequently Asked Questions > 26.2 Pay, Benefits and Learning",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 10.6
+  },
+  {
+    "id": 21,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "Every 36 months, or 24 months with manager approval for engineers and designers who need higher specifications. [Employee Handbook 2026, 9.2 Laptop Refresh]",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "9. Equipment and Workspace > 9.2 Laptop Refresh",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 9.3
+  },
+  {
+    "id": 22,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "The garden opposite the main entrance [Employee Handbook 2026, 10.3 Assembly Points].",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "10. Health, Safety and Wellbeing at Work > 10.3 Assembly Points",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 9.2
+  },
+  {
+    "id": 23,
+    "team": "general",
+    "outcome": "answered",
+    "correct": false,
+    "problem": "cited a different section",
+    "answer": "Restricted [Employee Handbook 2026, 13.3 Customer Data], Confidential [Employee Handbook 2026, 16.3 Pay Equity] [Employee Handbook 2026, 24.10 Managing Pay and Promotion Conversations]",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "16. Diversity, Equity and Inclusion > 16.3 Pay Equity",
+        "version": "4.0"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "24. A Guide for People Managers > 24.10 Managing Pay and Promotion Conversations",
+        "version": "4.0"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "13. Working with Customers > 13.3 Customer Data",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 11.6
+  },
+  {
+    "id": 24,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "Employees on the rota receive an on-call allowance of 150 USD for each full week on call. [Employee Handbook 2026, 19.4 On-Call Allowance]",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "19. On-Call and Out-of-Hours Support > 19.4 On-Call Allowance",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 11.5
+  },
+  {
+    "id": 25,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "1,500 USD, paid after the new hire completes probation [Employee Handbook 2026, 20.3 The Referral Programme]",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "20. Recruitment, Referrals and Internal Mobility > 20.3 The Referral Programme",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 13
+  },
+  {
+    "id": 26,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "8,000 USD for an international move [Employee Handbook 2026, 21.2 Relocation Package]. The lump sum is paid in the first payroll after the move [Employee Handbook 2026, 21.2 Relocation Package]. If you leave the Company within 12 months of a Company-requested relocation, you agree to repay a portion of the lump sum [Employee Handbook 2026, 21.3 Repayment].",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "21. Relocation and Business Travel > 21.2 Relocation Package",
+        "version": "4.0"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "21. Relocation and Business Travel > 21.3 Repayment",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 16.3
+  },
+  {
+    "id": 27,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "a monthly meal voucher of 200 USD [Employee Handbook 2026, 22.3 Singapore Office]",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "22. Office Guides > 22.3 Singapore Office",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 12.2
+  },
+  {
+    "id": 28,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "2 paid volunteering days per year, up to 250 USD per employee per year in charitable donations are matched. [Employee Handbook 2026, 23.5 Volunteering]",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "23. Culture, Events and Community > 23.5 Volunteering",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 12.3
+  },
+  {
+    "id": 29,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "within 60 days [Employee Handbook 2026, 24.2 Manager Essentials Training]",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "24. A Guide for People Managers > 24.2 Manager Essentials Training",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 12.1
+  },
+  {
+    "id": 30,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "A severance payment of 2 weeks of base salary for every full year of service, where eligible.[Employee Handbook 2026, 18.8 Redundancy and Restructuring]",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "18. Leaving the Company > 18.8 Redundancy and Restructuring",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 11.5
+  },
+  {
+    "id": 31,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "A written post-incident review is required within 5 working days for every Severity 1 and Severity 2 incident.[Incident Response Runbook, Post-Incident Review][Employee Handbook 2026, 19.8 After the Incident]",
+    "citations": [
+      {
+        "doc_id": "all-incident-runbook",
+        "title": "Incident Response Runbook",
+        "section": "Post-Incident Review",
+        "version": "2.0"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "19. On-Call and Out-of-Hours Support > 19.8 After the Incident",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 13
+  },
+  {
+    "id": 32,
+    "team": "general",
+    "outcome": "answered",
+    "correct": false,
+    "problem": "cited a different section",
+    "answer": "90 days [Employee Handbook 2026, 26.4 People Processes]",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "26. Frequently Asked Questions > 26.4 People Processes",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 4.2
+  },
+  {
+    "id": 33,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "You have 1 hour to report a lost laptop [Employee Handbook 2026, 26.3 Security and Safety] [Employee Handbook 2026, 9.3 Looking After Equipment] [IT Security Handbook, Devices] [Employee Handbook 2026, 11.3 Lost or Stolen Devices] and 24 hours to report an accident [Employee Handbook 2026, 10.6 Reporting Accidents and Near Misses].",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "26. Frequently Asked Questions > 26.3 Security and Safety",
+        "version": "4.0"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "9. Equipment and Workspace > 9.3 Looking After Equipment",
+        "version": "4.0"
+      },
+      {
+        "doc_id": "all-it-security-handbook",
+        "title": "IT Security Handbook",
+        "section": "Devices",
+        "version": "2.2"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "11. Information Security and Data Privacy > 11.3 Lost or Stolen Devices",
+        "version": "4.0"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "10. Health, Safety and Wellbeing at Work > 10.6 Reporting Accidents and Near Misses",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 15.2
+  },
+  {
+    "id": 34,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "6 months [Employee Handbook 2026, 3.5 Probation] [Employee Handbook 2026, 26.4 People Processes] [Employee Handbook 2026, 27.4 Appendix D: Quick Reference of Key Numbers]",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "3. Employment Basics > 3.5 Probation",
+        "version": "4.0"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "26. Frequently Asked Questions > 26.4 People Processes",
+        "version": "4.0"
+      },
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "27. Appendices > 27.4 Appendix D: Quick Reference of Key Numbers",
+        "version": "4.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 5.4
+  },
+  {
+    "id": 35,
+    "team": "general",
+    "outcome": "answered",
+    "correct": true,
+    "problem": "",
+    "answer": "Escalates to the engineering manager after 10 minutes [Employee Handbook 2026, 19.3 Response Commitments] [Incident Response Runbook, Response Times]",
+    "citations": [
+      {
+        "doc_id": "all-employee-handbook",
+        "title": "Employee Handbook 2026",
+        "section": "19. On-Call and Out-of-Hours Support > 19.3 Response Commitments",
+        "version": "4.0"
+      },
+      {
+        "doc_id": "all-incident-runbook",
+        "title": "Incident Response Runbook",
+        "section": "Response Times",
+        "version": "2.0"
+      }
+    ],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations"
+    ],
+    "seconds": 9.5
+  },
+  {
+    "id": 36,
+    "team": "general",
+    "outcome": "idk",
+    "correct": true,
+    "problem": "",
+    "answer": "I don't know based on the documents available to you.",
+    "citations": [],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "rewrite_query",
+      "retrieve_chunks",
+      "grade_relevance",
+      "say_idk"
+    ],
+    "seconds": 3
+  },
+  {
+    "id": 37,
+    "team": "general",
+    "outcome": "idk",
+    "correct": true,
+    "problem": "",
+    "answer": "I don't know based on the documents available to you.",
+    "citations": [],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "rewrite_query",
+      "retrieve_chunks",
+      "grade_relevance",
+      "say_idk"
+    ],
+    "seconds": 2.8
+  },
+  {
+    "id": 38,
+    "team": "general",
+    "outcome": "idk",
+    "correct": true,
+    "problem": "",
+    "answer": "I don't know based on the documents available to you.",
+    "citations": [],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "rewrite_query",
+      "retrieve_chunks",
+      "grade_relevance",
+      "say_idk"
+    ],
+    "seconds": 2.4
+  },
+  {
+    "id": 39,
+    "team": "general",
+    "outcome": "idk",
+    "correct": true,
+    "problem": "",
+    "answer": "I don't know based on the documents available to you.",
+    "citations": [],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "rewrite_query",
+      "retrieve_chunks",
+      "grade_relevance",
+      "say_idk"
+    ],
+    "seconds": 2.5
+  },
+  {
+    "id": 40,
+    "team": "finance",
+    "outcome": "idk",
+    "correct": true,
+    "problem": "",
+    "answer": "I don't know based on the documents available to you.",
+    "citations": [],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "rewrite_query",
+      "retrieve_chunks",
+      "grade_relevance",
+      "say_idk"
+    ],
+    "seconds": 3.1
+  },
+  {
+    "id": 41,
+    "team": "general",
+    "outcome": "idk",
+    "correct": true,
+    "problem": "",
+    "answer": "I don't know based on the documents available to you.",
+    "citations": [],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations",
+      "say_idk"
+    ],
+    "seconds": 9.4
+  },
+  {
+    "id": 42,
+    "team": "general",
+    "outcome": "idk",
+    "correct": true,
+    "problem": "",
+    "answer": "I don't know based on the documents available to you.",
+    "citations": [],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "generate_answer",
+      "verify_citations",
+      "say_idk"
+    ],
+    "seconds": 9.3
+  },
+  {
+    "id": 43,
+    "team": "hr",
+    "outcome": "idk",
+    "correct": true,
+    "problem": "",
+    "answer": "I don't know based on the documents available to you.",
+    "citations": [],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "rewrite_query",
+      "retrieve_chunks",
+      "grade_relevance",
+      "say_idk"
+    ],
+    "seconds": 3.3
+  },
+  {
+    "id": 44,
+    "team": "general",
+    "outcome": "idk",
+    "correct": true,
+    "problem": "",
+    "answer": "I don't know based on the documents available to you.",
+    "citations": [],
+    "path": [
+      "route_question",
+      "retrieve_chunks",
+      "grade_relevance",
+      "rewrite_query",
+      "retrieve_chunks",
+      "grade_relevance",
+      "say_idk"
+    ],
+    "seconds": 3.2
+  }
+]

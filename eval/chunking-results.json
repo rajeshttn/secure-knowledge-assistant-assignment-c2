@@ -1,0 +1,325 @@
+{
+  "ranAt": "2026-12-09T16:00:55.569Z",
+  "levels": [
+    {
+      "level": "chapter",
+      "chunks": 27,
+      "avgWords": 464,
+      "chapterHitAt5": 20,
+      "subsectionHitAt5": 0,
+      "subsectionCitedAt1": 0,
+      "factsInTop1": 18,
+      "factsInTop5": 21,
+      "questions": 21,
+      "details": [
+        {
+          "id": 15,
+          "question": "How many days a year can I work from another country, and how early must I ask?",
+          "rank": 2,
+          "top1": "26-frequently-asked-questions",
+          "top1HasFacts": true
+        },
+        {
+          "id": 16,
+          "question": "How much is the home office stipend?",
+          "rank": 2,
+          "top1": "26-frequently-asked-questions",
+          "top1HasFacts": true
+        },
+        {
+          "id": 17,
+          "question": "How long does a Performance Improvement Plan last, and how often are there check-ins?",
+          "rank": 1,
+          "top1": "6-performance-management",
+          "top1HasFacts": true
+        },
+        {
+          "id": 18,
+          "question": "How much of my degree tuition does the Company pay, and when must I repay it?",
+          "rank": 1,
+          "top1": "7-learning-and-development",
+          "top1HasFacts": true
+        },
+        {
+          "id": 19,
+          "question": "What is the retirement match?",
+          "rank": 3,
+          "top1": "26-frequently-asked-questions",
+          "top1HasFacts": true
+        },
+        {
+          "id": 20,
+          "question": "How many counselling sessions does the EAP offer?",
+          "rank": 1,
+          "top1": "8-benefits-and-wellbeing",
+          "top1HasFacts": true
+        },
+        {
+          "id": 21,
+          "question": "How often are laptops replaced?",
+          "rank": 1,
+          "top1": "9-equipment-and-workspace",
+          "top1HasFacts": true
+        },
+        {
+          "id": 22,
+          "question": "Where is the assembly point at the Pune office?",
+          "rank": 2,
+          "top1": "22-office-guides",
+          "top1HasFacts": true
+        },
+        {
+          "id": 23,
+          "question": "What data classification applies to compensation data?",
+          "rank": 1,
+          "top1": "11-information-security-and-data-privacy",
+          "top1HasFacts": true
+        },
+        {
+          "id": 24,
+          "question": "What is the on-call allowance?",
+          "rank": 1,
+          "top1": "19-on-call-and-out-of-hours-support",
+          "top1HasFacts": true
+        },
+        {
+          "id": 25,
+          "question": "How much is the referral bonus and when is it paid?",
+          "rank": 1,
+          "top1": "20-recruitment-referrals-and-internal-mobility",
+          "top1HasFacts": true
+        },
+        {
+          "id": 26,
+          "question": "What relocation lump sum applies to an international move, and when must it be repaid?",
+          "rank": 1,
+          "top1": "21-relocation-and-business-travel",
+          "top1HasFacts": true
+        },
+        {
+          "id": 27,
+          "question": "What does the Singapore office provide instead of a cafeteria?",
+          "rank": 2,
+          "top1": "8-benefits-and-wellbeing",
+          "top1HasFacts": false
+        },
+        {
+          "id": 28,
+          "question": "How many paid volunteering days are there, and what donations are matched?",
+          "rank": 1,
+          "top1": "23-culture-events-and-community",
+          "top1HasFacts": true
+        },
+        {
+          "id": 29,
+          "question": "How soon must a new manager complete Manager Essentials training?",
+          "rank": 1,
+          "top1": "24-a-guide-for-people-managers",
+          "top1HasFacts": true
+        },
+        {
+          "id": 30,
+          "question": "What severance applies in a restructuring?",
+          "rank": 1,
+          "top1": "18-leaving-the-company",
+          "top1HasFacts": true
+        },
+        {
+          "id": 31,
+          "question": "Within how many working days must a post-incident review be written?",
+          "rank": null,
+          "top1": "18-leaving-the-company",
+          "top1HasFacts": true
+        },
+        {
+          "id": 32,
+          "question": "What is the notice period for a confirmed people manager?",
+          "rank": 4,
+          "top1": "18-leaving-the-company",
+          "top1HasFacts": false
+        },
+        {
+          "id": 33,
+          "question": "How long do I have to report a lost laptop, and how long to report an accident?",
+          "rank": 3,
+          "top1": "26-frequently-asked-questions",
+          "top1HasFacts": true
+        },
+        {
+          "id": 34,
+          "question": "How long is probation for someone who joins as a people manager?",
+          "rank": 1,
+          "top1": "3-employment-basics",
+          "top1HasFacts": true
+        },
+        {
+          "id": 35,
+          "question": "When does a Severity 1 incident escalate if no one acknowledges it?",
+          "rank": 2,
+          "top1": "13-working-with-customers",
+          "top1HasFacts": false
+        }
+      ]
+    },
+    {
+      "level": "subsection",
+      "chunks": 196,
+      "avgWords": 59,
+      "chapterHitAt5": 21,
+      "subsectionHitAt5": 21,
+      "subsectionCitedAt1": 17,
+      "factsInTop1": 19,
+      "factsInTop5": 21,
+      "questions": 21,
+      "details": [
+        {
+          "id": 15,
+          "question": "How many days a year can I work from another country, and how early must I ask?",
+          "rank": 1,
+          "top1": "5-3-working-from-another-location",
+          "top1HasFacts": true
+        },
+        {
+          "id": 16,
+          "question": "How much is the home office stipend?",
+          "rank": 1,
+          "top1": "5-4-home-office-support",
+          "top1HasFacts": true
+        },
+        {
+          "id": 17,
+          "question": "How long does a Performance Improvement Plan last, and how often are there check-ins?",
+          "rank": 1,
+          "top1": "6-6-performance-improvement-plans",
+          "top1HasFacts": true
+        },
+        {
+          "id": 18,
+          "question": "How much of my degree tuition does the Company pay, and when must I repay it?",
+          "rank": 1,
+          "top1": "7-4-tuition-support-for-degrees",
+          "top1HasFacts": true
+        },
+        {
+          "id": 19,
+          "question": "What is the retirement match?",
+          "rank": 1,
+          "top1": "8-3-retirement-savings",
+          "top1HasFacts": true
+        },
+        {
+          "id": 20,
+          "question": "How many counselling sessions does the EAP offer?",
+          "rank": 1,
+          "top1": "8-5-employee-assistance-programme",
+          "top1HasFacts": true
+        },
+        {
+          "id": 21,
+          "question": "How often are laptops replaced?",
+          "rank": 1,
+          "top1": "9-2-laptop-refresh",
+          "top1HasFacts": true
+        },
+        {
+          "id": 22,
+          "question": "Where is the assembly point at the Pune office?",
+          "rank": 2,
+          "top1": "22-2-pune-office",
+          "top1HasFacts": true
+        },
+        {
+          "id": 23,
+          "question": "What data classification applies to compensation data?",
+          "rank": 1,
+          "top1": "11-5-data-classification",
+          "top1HasFacts": true
+        },
+        {
+          "id": 24,
+          "question": "What is the on-call allowance?",
+          "rank": 1,
+          "top1": "19-4-on-call-allowance",
+          "top1HasFacts": true
+        },
+        {
+          "id": 25,
+          "question": "How much is the referral bonus and when is it paid?",
+          "rank": 1,
+          "top1": "20-3-the-referral-programme",
+          "top1HasFacts": true
+        },
+        {
+          "id": 26,
+          "question": "What relocation lump sum applies to an international move, and when must it be repaid?",
+          "rank": 1,
+          "top1": "21-2-relocation-package",
+          "top1HasFacts": true
+        },
+        {
+          "id": 27,
+          "question": "What does the Singapore office provide instead of a cafeteria?",
+          "rank": 2,
+          "top1": "8-6-cafeteria-and-refreshments",
+          "top1HasFacts": false
+        },
+        {
+          "id": 28,
+          "question": "How many paid volunteering days are there, and what donations are matched?",
+          "rank": 1,
+          "top1": "23-5-volunteering",
+          "top1HasFacts": true
+        },
+        {
+          "id": 29,
+          "question": "How soon must a new manager complete Manager Essentials training?",
+          "rank": 1,
+          "top1": "24-2-manager-essentials-training",
+          "top1HasFacts": true
+        },
+        {
+          "id": 30,
+          "question": "What severance applies in a restructuring?",
+          "rank": 1,
+          "top1": "18-8-redundancy-and-restructuring",
+          "top1HasFacts": true
+        },
+        {
+          "id": 31,
+          "question": "Within how many working days must a post-incident review be written?",
+          "rank": 1,
+          "top1": "19-8-after-the-incident",
+          "top1HasFacts": true
+        },
+        {
+          "id": 32,
+          "question": "What is the notice period for a confirmed people manager?",
+          "rank": 1,
+          "top1": "3-6-notice-periods",
+          "top1HasFacts": true
+        },
+        {
+          "id": 33,
+          "question": "How long do I have to report a lost laptop, and how long to report an accident?",
+          "rank": 3,
+          "top1": "26-3-security-and-safety",
+          "top1HasFacts": true
+        },
+        {
+          "id": 34,
+          "question": "How long is probation for someone who joins as a people manager?",
+          "rank": 1,
+          "top1": "3-5-probation",
+          "top1HasFacts": true
+        },
+        {
+          "id": 35,
+          "question": "When does a Severity 1 incident escalate if no one acknowledges it?",
+          "rank": 2,
+          "top1": "13-6-escalating-service-incidents",
+          "top1HasFacts": false
+        }
+      ]
+    }
+  ]
+}
