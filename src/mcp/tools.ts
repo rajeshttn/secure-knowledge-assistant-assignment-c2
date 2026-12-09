@@ -3,6 +3,7 @@ import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import type { KnowledgeService } from '../services/knowledgeService.js';
 import { NOT_FOUND_MESSAGE } from '../shared/constants.js';
+import { logger } from '../shared/logger.js';
 import type { AuthContext } from '../shared/types.js';
 
 const UNTRUSTED_NOTE =
@@ -42,6 +43,24 @@ const asText = (value: unknown): CallToolResult => ({
 /** The same reply for "restricted" and "does not exist". It never repeats the requested ID. */
 const notFound = (): CallToolResult => asText(NOT_FOUND_MESSAGE);
 
+/**
+ * If a tool fails, the client gets one fixed message. Database or model error text is logged
+ * on the server only: it could reveal table names, internals or whether something exists.
+ */
+const guarded =
+  <Args>(tool: string, handler: (args: Args) => Promise<CallToolResult>) =>
+  async (args: Args): Promise<CallToolResult> => {
+    try {
+      return await handler(args);
+    } catch (error) {
+      logger.error(
+        { tool, err: error instanceof Error ? error.message : 'unknown' },
+        'MCP tool failed',
+      );
+      return { isError: true, content: [{ type: 'text', text: 'Internal error.' }] };
+    }
+  };
+
 const citationOf = (title: string, section: string, version: string) =>
   `${title}, ${section} (v${version})`;
 
@@ -65,7 +84,7 @@ export function registerKnowledgeTools(
       inputSchema: searchKnowledgeInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    async ({ query }) => {
+    guarded('search_knowledge', async ({ query }) => {
       const results = await service.searchKnowledge(auth, query);
       if (results.length === 0) return notFound();
       return asText({
@@ -82,7 +101,7 @@ export function registerKnowledgeTools(
           text: result.snippet,
         })),
       });
-    },
+    }),
   );
 
   server.registerTool(
@@ -95,7 +114,7 @@ export function registerKnowledgeTools(
       inputSchema: getDocumentSectionInput,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    async ({ doc_id, section_id }) => {
+    guarded('get_document_section', async ({ doc_id, section_id }) => {
       const section = await service.getDocumentSection(auth, doc_id, section_id);
       if (!section) return notFound();
       return asText({
@@ -109,7 +128,7 @@ export function registerKnowledgeTools(
         date: section.date,
         text: section.content,
       });
-    },
+    }),
   );
 
   server.registerTool(
@@ -120,7 +139,7 @@ export function registerKnowledgeTools(
       inputSchema: {},
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    async () => {
+    guarded('list_sources', async () => {
       const sources = await service.listSources(auth);
       if (sources.length === 0) return notFound();
       return asText({
@@ -131,6 +150,6 @@ export function registerKnowledgeTools(
           date: source.date,
         })),
       });
-    },
+    }),
   );
 }

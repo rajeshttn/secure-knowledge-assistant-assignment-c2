@@ -1,7 +1,10 @@
 /**
- * Injection "tripwire": flags document text that tries to give instructions to an AI.
- * This only adds visibility. The real defences are: the model only ever sees chunks the
- * caller may read, it is told to treat them as data, and citations are verified in code.
+ * Injection defences at ingestion time. Document text that tries to give instructions to an
+ * AI is detected, and the offending paragraphs are removed before anything is stored or
+ * embedded, so neither the model nor an MCP client ever receives them. The rest of the section
+ * is kept. A pattern list can never be complete, so it is only one layer. The real defences are:
+ * the model only ever sees chunks the caller may read (nothing restricted to leak), it is told
+ * to treat sources as data, and citations are verified in code.
  */
 const PATTERNS: { name: string; regex: RegExp }[] = [
   {
@@ -23,4 +26,17 @@ const PATTERNS: { name: string; regex: RegExp }[] = [
 
 export function detectInjection(text: string): string[] {
   return PATTERNS.filter((pattern) => pattern.regex.test(text)).map((pattern) => pattern.name);
+}
+
+/**
+ * Remove the paragraphs that look like instructions to an AI and keep everything else.
+ * `content` is empty when nothing legitimate was left (the caller then skips the chunk).
+ */
+export function stripInjection(text: string): { content: string; removedParagraphs: number } {
+  const paragraphs = text.split(/\n\s*\n/);
+  const kept = paragraphs.filter((paragraph) => detectInjection(paragraph).length === 0);
+  return {
+    content: kept.join('\n\n').trim(),
+    removedParagraphs: paragraphs.length - kept.length,
+  };
 }

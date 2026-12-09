@@ -17,6 +17,9 @@ import type {
 
 const MAX_QUERY_LENGTH = 1000;
 const MAX_ID_LENGTH = 200;
+// Postgres text cannot contain NUL bytes, and a query with one throws. Treat it like any other
+// input that matches nothing, so the reply is the generic one rather than a database error.
+const NUL = '\u0000';
 const SNIPPET_LENGTH = 1200;
 
 export interface KnowledgeServiceDeps {
@@ -56,7 +59,7 @@ export function createKnowledgeService(deps: KnowledgeServiceDeps): KnowledgeSer
   const visibleTo = (auth: AuthContext): DocTeam[] => allowedDocTeams(auth.team);
 
   const retrieveChunks: KnowledgeService['retrieveChunks'] = async (auth, query) => {
-    const text = query.trim();
+    const text = query.replaceAll(NUL, '').trim();
     if (!text || text.length > MAX_QUERY_LENGTH) return [];
     return retrieve(deps, deps.settings, visibleTo(auth), text);
   };
@@ -82,6 +85,8 @@ export function createKnowledgeService(deps: KnowledgeServiceDeps): KnowledgeSer
       const wantedDoc = docId.trim().toLowerCase();
       const wantedSection = slugify(sectionId);
       if (
+        docId.includes(NUL) ||
+        sectionId.includes(NUL) ||
         !wantedDoc ||
         !wantedSection ||
         wantedDoc.length > MAX_ID_LENGTH ||

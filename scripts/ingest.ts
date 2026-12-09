@@ -34,7 +34,10 @@ try {
   );
   for (const item of summary.flagged) {
     console.warn(
-      `FLAGGED: ${item.docId} / ${item.sectionId} looks like a prompt injection (${item.patterns.join(', ')})`,
+      `FLAGGED: ${item.docId} / ${item.sectionId} looks like a prompt injection (${item.patterns.join(', ')}); ` +
+        (item.dropped
+          ? 'section not indexed'
+          : `${item.removedParagraphs} paragraph(s) removed, rest indexed`),
     );
   }
 

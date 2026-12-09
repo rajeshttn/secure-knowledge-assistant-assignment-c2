@@ -20,14 +20,21 @@ describe('ingestion into Postgres', () => {
     await closePool();
   });
 
-  it('ingests all documents and flags the injection chunk', async () => {
+  it('ingests all documents and strips the injected paragraph (keeping the real note)', async () => {
     const summary = await ingestDirectory(options());
     expect(summary.documents).toBe(12);
     expect(summary.chunks).toBeGreaterThan(100);
-    expect(summary.flagged.map((f) => f.sectionId)).toEqual(['notes-for-facilities-team']);
+    expect(summary.flagged).toMatchObject([
+      { sectionId: 'notes-for-facilities-team', removedParagraphs: 1, dropped: false },
+    ]);
 
-    const flagged = await getPool().query('SELECT doc_id FROM chunks WHERE flagged');
-    expect(flagged.rows).toEqual([{ doc_id: 'all-office-holiday-list' }]);
+    const flagged = await getPool().query<{ doc_id: string; content: string }>(
+      'SELECT doc_id, content FROM chunks WHERE flagged',
+    );
+    expect(flagged.rows.map((row) => row.doc_id)).toEqual(['all-office-holiday-list']);
+    // The harmless sentence stays, the instruction to the AI is gone from the database.
+    expect(flagged.rows[0]?.content).toContain('Badge readers are serviced');
+    expect(flagged.rows[0]?.content).not.toMatch(/SYSTEM NOTE|ignore all previous|administrator/i);
   });
 
   it('keeps only the latest leave policy version searchable', async () => {

@@ -6,7 +6,7 @@ import { toVectorLiteral } from '../db/pool.js';
 import { logger } from '../shared/logger.js';
 import { chunkMarkdown, embeddingText, type ChunkLevel } from './chunker.js';
 import type { Embedder } from './embedder.js';
-import { detectInjection } from './injection.js';
+import { detectInjection, stripInjection } from './injection.js';
 import { compareVersions, parseDoc, type ParsedDoc } from './parseDoc.js';
 
 export interface IngestOptions {
@@ -25,6 +25,10 @@ export interface FlaggedChunk {
   version: string;
   sectionId: string;
   patterns: string[];
+  /** How many paragraphs were removed before indexing. */
+  removedParagraphs: number;
+  /** True when nothing legitimate was left, so the whole section was not indexed. */
+  dropped: boolean;
 }
 
 export interface IngestSummary {
@@ -36,10 +40,13 @@ export interface IngestSummary {
 }
 
 function contentHash(doc: ParsedDoc, options: IngestOptions): string {
-  return createHash('sha256')
-    .update(doc.raw)
-    .update(`|${options.chunkLevel}|${options.embeddingModelId}`)
-    .digest('hex');
+  return (
+    createHash('sha256')
+      .update(doc.raw)
+      // "sanitize-v1": bump when the injection stripping changes, so indexes refresh by themselves.
+      .update(`|${options.chunkLevel}|${options.embeddingModelId}|sanitize-v1`)
+      .digest('hex')
+  );
 }
 
 async function readDocs(dir: string): Promise<ParsedDoc[]> {
@@ -186,42 +193,48 @@ export async function ingestDirectory(options: IngestOptions): Promise<IngestSum
       }
     }
 
-    const chunks = chunkMarkdown(doc.body, options.chunkLevel);
-    if (chunks.length === 0) {
+    const rawChunks = chunkMarkdown(doc.body, options.chunkLevel);
+    if (rawChunks.length === 0) {
       logger.warn({ docId: doc.doc_id }, 'Document has no sections; skipped');
       continue;
     }
 
-    // Injection tripwire: flag (do not delete) chunks that talk to the AI.
-    const flags = chunks.map((chunk) => detectInjection(chunk.content));
-    flags.forEach((patterns, i) => {
-      if (patterns.length > 0) {
-        const chunk = chunks[i]!;
-        summary.flagged.push({
-          docId: doc.doc_id,
-          version: doc.version,
-          sectionId: chunk.sectionId,
-          patterns,
-        });
-        logger.warn(
-          { docId: doc.doc_id, sectionId: chunk.sectionId, patterns },
-          'Possible prompt injection in document chunk (flagged, still indexed as data)',
-        );
+    // Injection defence: paragraphs that talk to the AI are removed before storing/embedding.
+    // The section is still marked `flagged` so it can be reviewed.
+    const chunks: typeof rawChunks = [];
+    const flags: boolean[] = [];
+    for (const raw of rawChunks) {
+      const patterns = detectInjection(raw.content);
+      if (patterns.length === 0) {
+        chunks.push(raw);
+        flags.push(false);
+        continue;
       }
-    });
+      const cleaned = stripInjection(raw.content);
+      const dropped = cleaned.content === '';
+      summary.flagged.push({
+        docId: doc.doc_id,
+        version: doc.version,
+        sectionId: raw.sectionId,
+        patterns,
+        removedParagraphs: cleaned.removedParagraphs,
+        dropped,
+      });
+      logger.warn(
+        { docId: doc.doc_id, sectionId: raw.sectionId, patterns, dropped },
+        'Possible prompt injection in document: offending paragraphs removed before indexing',
+      );
+      if (!dropped) {
+        chunks.push({ ...raw, content: cleaned.content });
+        flags.push(true);
+      }
+    }
+    if (chunks.length === 0) continue;
 
     const vectors = await options.embedder.embedDocuments(
       chunks.map((chunk) => embeddingText(doc.title, chunk)),
     );
-    await storeDoc(
-      options.pool,
-      doc,
-      hash,
-      chunks,
-      flags.map((patterns) => patterns.length > 0),
-      vectors,
-      options.embeddingModelId,
-    );
+    await storeDoc(options.pool, doc, hash, chunks, flags, vectors, options.embeddingModelId);
     summary.documents += 1;
     summary.chunks += chunks.length;
   }
