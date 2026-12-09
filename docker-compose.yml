@@ -19,8 +19,8 @@ services:
   ollama:
     image: ollama/ollama:latest
     profiles: ['ollama']
-    ports:
-      - '127.0.0.1:11434:11434'
+    # No published port: the app reaches it as http://ollama:11434 on the Compose network,
+    # so it cannot clash with an Ollama already running on your machine.
     volumes:
       - ollama:/root/.ollama
     healthcheck:
@@ -46,6 +46,49 @@ services:
         ollama pull "$${LLM_MODEL:-llama3.1:8b}" && ollama pull "$${EMBEDDING_MODEL:-nomic-embed-text}"
     restart: 'no'
 
+  # The API. On start it migrates, creates demo keys (first start only), indexes data/docs, serves.
+  app:
+    build: .
+    image: secure-knowledge-assistant:local
+    # The app also waits for Ollama and its models itself (scripts/wait-for-ollama.ts), so this
+    # works with the bundled Ollama, Ollama on your machine, or no Ollama at all.
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      DATABASE_URL: postgres://${POSTGRES_USER:-knowledge}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-knowledge}
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      LLM_MODEL: ${LLM_MODEL:-}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-ollama}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+      # Bundled Ollama by default. For Ollama on your own machine use http://host.docker.internal:11434
+      OLLAMA_BASE_URL: ${DOCKER_OLLAMA_BASE_URL:-http://ollama:11434}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      MIN_RELEVANCE: ${MIN_RELEVANCE:-0.3}
+      CHUNK_LEVEL: ${CHUNK_LEVEL:-subsection}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-60}
+      SEED_DEMO_KEYS: ${SEED_DEMO_KEYS:-true}
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    ports:
+      - '${APP_HOST_PORT:-3000}:3000'
+    volumes:
+      - appstate:/app/state
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 600s
+
 volumes:
   pgdata:
   ollama:
+  appstate:

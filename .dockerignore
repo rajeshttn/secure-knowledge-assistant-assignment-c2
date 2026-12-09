@@ -1,0 +1,19 @@
+.git
+node_modules
+dist
+coverage
+.cache
+.cursor
+.env
+.env.*
+.keys.local
+.keys.local.*
+*.log
+.DS_Store
+
+# Not needed in the image (and requirements/ holds the assignment answer key)
+requirements
+tests
+eval
+docs
+README.md
