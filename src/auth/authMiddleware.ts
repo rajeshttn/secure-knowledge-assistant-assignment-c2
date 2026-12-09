@@ -10,7 +10,7 @@ declare global {
   namespace Express {
     interface Request {
       /** Set by requireApiKey. The only trusted source of the caller's team. */
-      auth?: AuthContext;
+      caller?: AuthContext;
     }
   }
 }
@@ -63,13 +63,13 @@ export function requireApiKey(pool: pg.Pool, options: RequireApiKeyOptions = {})
           keyPrefix: null,
           channel: options.channel ?? 'rest',
           tool: options.tool ?? 'auth',
-          query: `${req.method} ${req.path}`,
+          query: `${req.method} ${req.baseUrl}${req.path}`,
           outcome: 'unauthorized',
         });
         sendUnauthorized(res);
         return;
       }
-      req.auth = auth;
+      req.caller = auth;
       next();
     } catch (error) {
       next(error);
