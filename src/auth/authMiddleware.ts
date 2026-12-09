@@ -63,7 +63,7 @@ export function requireApiKey(pool: pg.Pool, options: RequireApiKeyOptions = {})
           keyPrefix: null,
           channel: options.channel ?? 'rest',
           tool: options.tool ?? 'auth',
-          query: `${req.method} ${req.baseUrl}${req.path}`,
+          query: `${req.method} ${req.originalUrl.split('?')[0]}`,
           outcome: 'unauthorized',
         });
         sendUnauthorized(res);
