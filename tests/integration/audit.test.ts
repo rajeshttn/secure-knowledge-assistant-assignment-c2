@@ -135,7 +135,7 @@ describe('audit logging', () => {
 
   describe('failed authentication', () => {
     it('logs rejected requests with team null and no key material', async () => {
-      const app = createApp(getPool(), audit);
+      const app = createApp(getPool(), { audit });
       const probe = 'ksk_secret-probe-value-1234567890';
       await request(app).get('/health/secure');
       await request(app).get('/health/secure?token=abc').set('Authorization', `Bearer ${probe}`);
@@ -157,7 +157,7 @@ describe('audit logging', () => {
     });
 
     it('does not log successful health checks (the service logs real calls)', async () => {
-      const app = createApp(getPool(), audit);
+      const app = createApp(getPool(), { audit });
       const { rawKey } = await createApiKey(getPool(), 'hr', 'audit-test');
       const response = await request(app)
         .get('/health/secure')
